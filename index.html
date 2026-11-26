@@ -165,7 +165,7 @@
             z-index: 9999;
             pointer-events: none;
             opacity: 1;
-            transition: opacity 1s ease;
+            transition: opacity 1s ease, background-color 1s ease;
         }
 
         #intro-overlay.fade-out {
@@ -368,12 +368,87 @@
             cursor: default;
             white-space: nowrap;
             z-index: 10;
+            transition: opacity 750ms ease;
+        }
+
+        .quimera-portal-link {
+            color: inherit;
+            text-decoration: none;
+            display: inline-block;
+            cursor: default;
+        }
+
+        #word-quimera {
+            display: inline-block;
+            color: #ffffff;
+        }
+
+        .quimera-word-container.final-portal-active {
+            position: fixed !important;
+            top: 68% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            padding: 0.25rem 0.75rem !important;
+            width: auto !important;
+            max-width: 96vw !important;
+            font-family: Georgia, "Times New Roman", serif !important;
+            text-align: center !important;
+            clip-path: none !important;
+            -webkit-clip-path: none !important;
+            filter: none !important;
+            z-index: 30000 !important;
+            pointer-events: auto !important;
+        }
+
+        .quimera-word-container.final-portal-active .quimera-portal-link {
+            display: inline-block !important;
+            pointer-events: auto !important;
+            cursor: pointer !important;
+            text-decoration: none !important;
+            outline: none;
+            white-space: nowrap !important;
+        }
+
+        .quimera-word-container.final-portal-active .quimera-portal-link:focus-visible #word-quimera {
+            outline: 2px solid #38bdf8;
+            outline-offset: 8px;
+            border-radius: 8px;
+        }
+
+        .quimera-word-container.final-portal-active #word-quimera {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.3rem, 8.5vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            white-space: nowrap !important;
+            -webkit-text-stroke: 1.5px #000000;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 5px 24px rgba(0, 0, 0, 0.9);
+            filter: drop-shadow(0 0 20px rgba(200, 139, 50, 0.22));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .quimera-word-container.final-portal-active .quimera-portal-link:hover #word-quimera {
+            transform: none;
+            filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.75));
         }
 
         .quimera-letter {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
             display: inline-block;
             color: #ffffff;
-            transition: color 0.4s ease;
+            transition: color 0.35s ease, text-shadow 0.35s ease;
+        }
+
+        .quimera-letter.gold {
+            color: #c88b32;
+            text-shadow: 0 0 18px rgba(200, 139, 50, 0.95), 0 0 34px rgba(200, 139, 50, 0.55);
         }
 
         .subtitle-text {
@@ -436,8 +511,23 @@
             .top-bar { position: relative !important; flex-direction: column; gap: 0.5rem; padding: 1rem; text-align: center; }
             .top-bar-container { flex-direction: column; gap: 0.8rem; }
             .nav-links { justify-content: center; gap: 0.8rem; }
-            .page-title, .quimera-word-container, .subtitle-text, .exploration-box {
+            .page-title, .quimera-word-container:not(.final-portal-active), .subtitle-text, .exploration-box {
                 position: relative !important; top: auto !important; left: auto !important; transform: none !important; width: 100% !important; max-width: 100% !important; margin: 1rem auto !important; text-align: center; white-space: normal !important;
+            }
+            .quimera-word-container.final-portal-active {
+                position: fixed !important;
+                top: 68% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                white-space: nowrap !important;
+            }
+            .quimera-word-container.final-portal-active #word-quimera {
+                font-size: clamp(2.1rem, 10vw, 4.2rem) !important;
+                letter-spacing: 0.03em !important;
+                white-space: nowrap !important;
+            }
+            .quimera-word-container.final-portal-active .quimera-portal-link:hover #word-quimera {
+                transform: none;
             }
             .subtitle-text { padding: 0 1rem; }
             .exploration-box { padding: 1rem !important; }
@@ -467,7 +557,7 @@
         }
 
         .modal-box {
-            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Quimera_QE_Mod.jpg');
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Quimera_D_Mod.webp');
             background-size: cover;
             background-position: center center;
             border: 1px solid var(--card-border);
@@ -555,6 +645,75 @@
         }
 
         .close-link:hover { color: #e0a96d; }
+
+        /* ═══════════════════════════════════════════════════════════
+           ESCENA FINAL — Clonada de index02M
+           ═══════════════════════════════════════════════════════════ */
+
+        #completion-message {
+            position: fixed;
+            top: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 92vw);
+            margin: 0;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: clamp(0.95rem, 2.05vw, 1.55rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.9;
+            letter-spacing: 0.055em;
+            white-space: pre-line;
+            -webkit-text-stroke: 0.55px #000000;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.6), 0 3px 14px #000000;
+            z-index: 24905;
+            pointer-events: none;
+            opacity: 0;
+            clip-path: inset(0 100% 0 0);
+        }
+
+        #completion-message.active-laser {
+            opacity: 1;
+        }
+
+        #completion-message.revealed {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+        }
+
+        #phrase-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 24910;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+
+        body.completion-exit #quimera-word.final-portal-active,
+        body.completion-exit #matrix-canvas,
+        body.completion-exit #phrase-canvas,
+        body.completion-exit #completion-message {
+            filter: blur(12px);
+            opacity: 0.35;
+            transition: filter 0.8s ease, opacity 0.8s ease;
+        }
+
+        @media (max-width: 650px) {
+            #completion-message {
+                top: 18%;
+                width: 90vw;
+                font-size: clamp(0.82rem, 3.1vw, 1.08rem);
+                line-height: 1.8;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #phrase-canvas { transition: opacity 0.4s ease; }
+        }
     </style>
 </head>
 <body>
@@ -598,7 +757,9 @@
 
     <!-- Palabra QUIMERA -->
     <div class="quimera-word-container laser-burn-effect" id="quimera-word">
-        <span class="quimera-letter" data-index="0">Q</span><span class="quimera-letter" data-index="1">U</span><span class="quimera-letter" data-index="2">I</span><span class="quimera-letter" data-index="3">M</span><span class="quimera-letter" data-index="4">E</span><span class="quimera-letter" data-index="5">R</span><span class="quimera-letter" data-index="6">A</span>
+        <a id="quimera-word-link" href="https://quimerac3.github.io/QuimeraC3-Q/" class="quimera-portal-link" tabindex="-1" aria-disabled="true">
+            <span id="word-quimera"><span class="quimera-letter" data-index="0">Q</span><span class="quimera-letter" data-index="1">U</span><span class="quimera-letter" data-index="2">I</span><span class="quimera-letter" data-index="3">M</span><span class="quimera-letter" data-index="4">E</span><span class="quimera-letter" data-index="5">R</span><span class="quimera-letter" data-index="6">A</span></span>
+        </a>
     </div>
 
     <!-- Subtítulo -->
@@ -620,7 +781,16 @@
         </div>
     </div>
 
+    <!-- ═══════════════════════════════════════════════════════════
+         ESCENA FINAL — Clonada de index02M
+         ═══════════════════════════════════════════════════════════ -->
+    <p id="completion-message" class="laser-burn-effect">HAS GANADO EL ACCESO AL SEXTO DE SIETE CÓDIGOS.
+GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
+    <canvas id="phrase-canvas" aria-hidden="true"></canvas>
+
     <script>
+        const QUIMERA_PORTAL_URL = "https://quimerac3.github.io/QuimeraC3-Q/";
+
         window.addEventListener('pageshow', (event) => {
             if (event.persisted) {
                 window.location.reload();
@@ -702,7 +872,7 @@
             }
         });
 
-        // DATOS DE DESARROLLO 100% ÍNTEGROS[cite: 9]
+        // DATOS DE DESARROLLO 100% ÍNTEGROS
         const modalData = [
             {
                 title: "CIENCIA E INVESTIGACIÓN.",
@@ -783,31 +953,31 @@
             const brandLogo = document.getElementById('brand-logo');
             brandLogo.textContent = brandLogo.dataset.text;
             brandLogo.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             brandLogo.classList.remove('active-laser');
             brandLogo.classList.add('revealed', 'hologram-mode');
 
             const audioToggleBtn = document.getElementById('audio-toggle');
             audioToggleBtn.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             audioToggleBtn.classList.remove('active-laser');
             audioToggleBtn.classList.add('revealed', 'hologram-mode');
 
             const fullscreenToggleBtn = document.getElementById('fullscreen-toggle');
             fullscreenToggleBtn.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             fullscreenToggleBtn.classList.remove('active-laser');
             fullscreenToggleBtn.classList.add('revealed', 'hologram-mode');
 
             const mainTitle = document.getElementById('main-title');
             mainTitle.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             mainTitle.classList.remove('active-laser');
             mainTitle.classList.add('revealed', 'hologram-mode');
 
             const quimeraWord = document.getElementById('quimera-word');
             quimeraWord.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             quimeraWord.classList.remove('active-laser');
             quimeraWord.classList.add('revealed', 'hologram-mode');
             
@@ -817,14 +987,14 @@
             const subText = document.getElementById('sub-text');
             subText.textContent = 'Las áreas donde convergen nuestras capacidades para investigar, formar, comunicar e innovar.';
             subText.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             subText.classList.remove('active-laser');
             subText.classList.add('revealed', 'hologram-mode');
 
             const expBox = document.getElementById('exp-box');
             expBox.textContent = 'EXPLORACIÓN INTERACTIVA: Una vez que la palabra QUIMERA cambie de color a blanco, seleccione la letra parpadeante para descubrir: Las ÁREAS de DESARROLLO de QUIMERA.';
             expBox.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             expBox.classList.remove('active-laser');
             expBox.classList.add('revealed', 'hologram-mode');
             await new Promise(r => setTimeout(r, 400));
@@ -833,9 +1003,30 @@
             const footerText = document.getElementById('footer-text');
             footerText.textContent = `• © ${new Date().getFullYear()} Instituto Quimera. • Centro de Investigación, Docencia, Servicio y Difusión. • Dr.C. Cesar Cerezo Camacho. • Todos los derechos reservados. •`;
             mainFooter.classList.add('active-laser');
-            await new Promise(r => setTimeout(r, 600)); // Actualizado a 600ms
+            await new Promise(r => setTimeout(r, 600));
             mainFooter.classList.remove('active-laser');
             mainFooter.classList.add('revealed', 'hologram-mode');
+        }
+
+        const letters = document.querySelectorAll('.quimera-letter');
+        const wordLinkElement = document.getElementById('quimera-word-link');
+        let finalPortalUnlocked = false;
+        let currentLetterIndex = 0;
+        let selectedCount = 0;
+        let activeBlinkInterval = null;
+        let globalColorInterval = null;
+        let phraseAnimationRunning = false;
+        let finalMessageTimer = null;
+        let codeAnimationFrame = 0;
+        let completionExitStarted = false;
+
+        if (wordLinkElement) {
+            wordLinkElement.addEventListener('click', (e) => {
+                if (!finalPortalUnlocked) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -852,12 +1043,6 @@
                 }, 500);
             });
         });
-
-        const letters = document.querySelectorAll('.quimera-letter');
-        let currentLetterIndex = 0;
-        let selectedCount = 0;
-        let activeBlinkInterval = null;
-        let globalColorInterval = null;
 
         function playQuimeraAppearanceAsync() {
             return new Promise(resolve => {
@@ -890,22 +1075,41 @@
         }
 
         function activateCurrentLetter() {
-            if (currentLetterIndex >= letters.length) return;
-            const targetLetter = letters[currentLetterIndex];
+            if (finalPortalUnlocked || currentLetterIndex >= letters.length) return;
+
+            const activeIndex = currentLetterIndex;
+            letters.forEach((letter, idx) => {
+                letter.onclick = null;
+                letter.style.cursor = 'default';
+                if (idx === activeIndex) {
+                    letter.style.cursor = 'pointer';
+                    letter.onclick = (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!finalPortalUnlocked && idx === currentLetterIndex) {
+                            handleLetterClick(idx);
+                        }
+                    };
+                }
+            });
+
+            const targetLetter = letters[activeIndex];
             let isWhite = true;
 
             activeBlinkInterval = setInterval(() => {
                 targetLetter.style.color = isWhite ? '#c88b32' : '#ffffff';
                 isWhite = !isWhite;
             }, 250);
-
-            targetLetter.style.cursor = 'pointer';
-            targetLetter.onclick = () => handleLetterClick(currentLetterIndex);
         }
 
         function handleLetterClick(index) {
+            if (finalPortalUnlocked || index !== currentLetterIndex) return;
+
             const targetLetter = letters[index];
-            targetLetter.onclick = null;
+            letters.forEach(letter => {
+                letter.onclick = null;
+                letter.style.cursor = 'default';
+            });
             clearInterval(activeBlinkInterval);
 
             let blinks = 0;
@@ -972,10 +1176,11 @@
             });
 
             const quimeraWord = document.getElementById('quimera-word');
-            if (quimeraWord) {
+            if (quimeraWord && !finalPortalUnlocked) {
                 quimeraWord.classList.remove('hologram-mode');
-                quimeraWord.style.opacity = '1';
-                quimeraWord.style.textShadow = '3px 3px 8px rgba(0, 0, 0, 0.9)';
+                quimeraWord.style.transition = 'none';
+                quimeraWord.style.opacity = '0';
+                quimeraWord.style.pointerEvents = 'none';
             }
 
             startMatrixRainClean();
@@ -1086,10 +1291,10 @@
 
             for (let el of createdElements) {
                 el.classList.add('active-laser');
-                await new Promise(r => setTimeout(r, 250)); // Traslape escalonado rápido de 250ms
+                await new Promise(r => setTimeout(r, 250));
             }
 
-            await new Promise(r => setTimeout(r, 600)); // Espera final sincronizada a 600ms
+            await new Promise(r => setTimeout(r, 600));
 
             for (let el of createdElements) {
                 el.classList.remove('active-laser');
@@ -1129,58 +1334,330 @@
             };
         }
 
-        function enableFinalHyperlink() {
-            const wordContainer = document.getElementById('quimera-word');
-            
-            wordContainer.classList.remove('fade-out-element');
-            wordContainer.style.opacity = '1';
-            wordContainer.style.pointerEvents = 'auto';
-            wordContainer.style.cursor = 'pointer';
+        function navigateToQuimeraPortal(event) {
+            if (!finalPortalUnlocked) {
+                if (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                return;
+            }
+            if (event) event.preventDefault();
+            if (completionExitStarted) return;
+            completionExitStarted = true;
 
-            const stepTime = 120;
+            if (globalColorInterval) {
+                clearTimeout(globalColorInterval);
+                globalColorInterval = null;
+            }
+            if (finalMessageTimer) {
+                clearTimeout(finalMessageTimer);
+                finalMessageTimer = null;
+            }
+
+            document.body.classList.add('completion-exit');
+            const overlay = document.getElementById('intro-overlay');
+            overlay.style.zIndex = '50000';
+            overlay.style.transition = 'opacity 1000ms ease, background-color 1000ms ease';
+            overlay.style.backgroundColor = '#ffffff';
+            overlay.style.opacity = '1';
+            overlay.classList.remove('fade-out');
+
+            setTimeout(() => {
+                window.location.href = QUIMERA_PORTAL_URL;
+            }, 1000);
+        }
+
+        function enableFinalHyperlink() {
+            finalPortalUnlocked = true;
+            letters.forEach(letter => {
+                letter.onclick = null;
+                letter.style.cursor = 'pointer';
+            });
+
+            const wordContainer = document.getElementById('quimera-word');
+            const wordLink = document.getElementById('quimera-word-link');
+
+            if (wordContainer.parentElement !== document.body) {
+                document.body.appendChild(wordContainer);
+            }
+
+            wordContainer.classList.remove('fade-out-element', 'hologram-mode', 'active-laser', 'laser-burn-effect');
+            wordContainer.classList.add('final-portal-active', 'revealed');
+            wordContainer.style.clipPath = 'none';
+            wordContainer.style.opacity = '0';
+            wordContainer.style.pointerEvents = 'auto';
+
+            if (wordLink) {
+                wordLink.href = QUIMERA_PORTAL_URL;
+                wordLink.setAttribute('tabindex', '0');
+                wordLink.setAttribute('aria-disabled', 'false');
+                wordLink.setAttribute('aria-label', 'Ir a https://quimerac3.github.io/QuimeraC3-Q/');
+                wordLink.style.pointerEvents = 'auto';
+                wordLink.onclick = (e) => navigateToQuimeraPortal(e);
+            }
+
+            requestAnimationFrame(() => {
+                wordContainer.style.transition = 'opacity 750ms ease';
+                wordContainer.style.opacity = '1';
+            });
+
+            const stepTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 120;
 
             function runSequence() {
+                if (completionExitStarted) return;
                 let i = 0;
                 function turnCopperGold(callback) {
                     if (i < letters.length) {
+                        letters[i].classList.add('gold');
                         letters[i].style.color = '#c88b32';
                         i++;
                         globalColorInterval = setTimeout(() => turnCopperGold(callback), stepTime);
-                    } else if (callback) callback();
+                    } else if (callback) {
+                        callback();
+                    }
                 }
 
                 let j = 0;
                 function turnWhite(callback) {
                     if (j < letters.length) {
+                        letters[j].classList.remove('gold');
                         letters[j].style.color = '#ffffff';
                         j++;
                         globalColorInterval = setTimeout(() => turnWhite(callback), stepTime);
-                    } else if (callback) callback();
+                    } else if (callback) {
+                        callback();
+                    }
                 }
 
                 turnCopperGold(() => {
                     i = 0;
                     turnWhite(() => {
                         j = 0;
-                        globalColorInterval = setTimeout(runSequence, 0);
+                        if (!completionExitStarted) {
+                            globalColorInterval = setTimeout(runSequence, 0);
+                        }
                     });
                 });
             }
 
             runSequence();
 
-            wordContainer.onclick = () => {
-                clearTimeout(globalColorInterval);
-                document.body.classList.add('blurring');
-                const overlay = document.getElementById('intro-overlay');
-                overlay.style.background = '#ffffff';
-                overlay.style.opacity = '1';
-                overlay.classList.remove('fade-out');
+            if (finalMessageTimer) clearTimeout(finalMessageTimer);
+            finalMessageTimer = setTimeout(() => {
+                showFinalMessage();
+            }, 1000);
+        }
 
-                setTimeout(() => {
-                    window.location.href = "https://quimerac3.github.io/QuimeraC3-Q/";
-                }, 1000);
-            };
+        function showFinalMessage() {
+            const msgEl = document.getElementById('completion-message');
+            if (!msgEl || completionExitStarted) return;
+
+            msgEl.textContent = "HAS GANADO EL ACCESO AL SEXTO DE SIETE CÓDIGOS.\nGUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.";
+            msgEl.classList.remove('revealed', 'active-laser');
+            void msgEl.offsetWidth;
+            msgEl.classList.add('active-laser');
+
+            setTimeout(() => {
+                msgEl.classList.remove('active-laser');
+                msgEl.classList.add('revealed');
+                if (!completionExitStarted) {
+                    startPhraseAnimation();
+                }
+            }, 650);
+        }
+
+        function startPhraseAnimation() {
+            if (phraseAnimationRunning) return;
+            phraseAnimationRunning = true;
+
+            const canvas = document.getElementById('phrase-canvas');
+            if (!canvas) return;
+            if (codeAnimationFrame) cancelAnimationFrame(codeAnimationFrame);
+
+            const ctx = canvas.getContext('2d', { alpha: true });
+            const phrase = "SEXTO CÓDIGO: 09-07-14-16-19-01-14-03-09-01.";
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+
+            const measure = document.createElement('canvas').getContext('2d');
+            let fontSize = Math.min(Math.max(26, width * 0.039), 58);
+            measure.font = `900 ${fontSize}px 'Courier New', monospace`;
+            const measured = measure.measureText(phrase).width;
+            const maxWidth = width * 0.92;
+            if (measured > maxWidth && measured > 0) {
+                fontSize = Math.floor(fontSize * (maxWidth / measured));
+            }
+            const phraseY = Math.min(height * 0.45, height - 45);
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                && !new URLSearchParams(location.search).has('fullmotion');
+
+            if (prefersReduced) {
+                ctx.clearRect(0, 0, width, height);
+                ctx.font = `900 ${fontSize}px 'Courier New', monospace`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowBlur = 22;
+                ctx.shadowColor = '#38bdf8';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(phrase, width / 2, phraseY);
+                canvas.style.opacity = '1';
+                return;
+            }
+
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = width;
+            offCanvas.height = height;
+            const offCtx = offCanvas.getContext('2d');
+            offCtx.font = `900 ${fontSize}px 'Courier New', monospace`;
+            offCtx.textAlign = 'center';
+            offCtx.textBaseline = 'middle';
+            offCtx.fillStyle = '#ffffff';
+            offCtx.fillText(phrase, width / 2, phraseY);
+
+            const pixels = offCtx.getImageData(0, 0, width, height).data;
+            const targets = [];
+            const samplingStep = width < 600 ? 3 : 2;
+            for (let y = Math.max(0, Math.floor(phraseY - fontSize * 1.5)); y < Math.min(height, phraseY + fontSize * 1.5); y += samplingStep) {
+                for (let x = 0; x < width; x += samplingStep) {
+                    const pixelIndex = (y * width + x) * 4;
+                    if (pixels[pixelIndex + 3] > 128) targets.push({ x, y });
+                }
+            }
+            if (targets.length === 0) {
+                phraseAnimationRunning = false;
+                return;
+            }
+            for (let i = targets.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [targets[i], targets[j]] = [targets[j], targets[i]];
+            }
+
+            const particleCount = Math.min(targets.length, width < 600 ? 2800 : 5200);
+            const particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                const target = targets[i];
+                const mode = Math.random();
+                let sx, sy;
+                if (mode < 0.4) {
+                    sx = target.x + (Math.random() - 0.5) * 120;
+                    sy = -Math.random() * height * 0.35;
+                } else if (mode < 0.7) {
+                    const side = Math.random() > 0.5 ? 1 : -1;
+                    sx = width / 2 + side * (width * 0.5 + Math.random() * 300);
+                    sy = target.y + (Math.random() - 0.5) * height * 0.5;
+                } else {
+                    sx = Math.random() * width;
+                    sy = Math.random() * height;
+                }
+                const roll = Math.random();
+                const colorRGB = roll > 0.72 ? '56, 189, 248' : roll > 0.42 ? '255, 255, 255' : '200, 139, 50';
+                particles.push({
+                    sx, sy,
+                    tx: target.x, ty: target.y,
+                    delay: Math.random() * 600,
+                    duration: 1400 + Math.random() * 800,
+                    colorRGB,
+                    size: 1.4 + Math.random() * 1.6,
+                    trail: Math.random() > 0.5
+                });
+            }
+
+            canvas.style.opacity = '1';
+            const startTime = performance.now();
+            let glitchStartTime = 0, waveStartTime = 0, allArrived = false, glitchDone = false;
+            const WAVE_DURATION = 1400, GLITCH_DURATION = 320;
+
+            function draw(now) {
+                ctx.clearRect(0, 0, width, height);
+                const elapsed = now - startTime;
+                ctx.globalCompositeOperation = 'lighter';
+                let arrivedCount = 0;
+
+                for (const p of particles) {
+                    const localT = Math.max(0, elapsed - p.delay);
+                    const t = Math.min(1, localT / p.duration);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const x = p.sx + (p.tx - p.sx) * eased;
+                    const y = p.sy + (p.ty - p.sy) * eased;
+                    if (t >= 1) arrivedCount++;
+                    if (p.trail && t < 0.95) {
+                        const trailT = Math.max(0, eased - 0.18);
+                        const tx = p.sx + (p.tx - p.sx) * trailT;
+                        const ty = p.sy + (p.ty - p.sy) * trailT;
+                        ctx.strokeStyle = `rgba(${p.colorRGB}, 0.28)`;
+                        ctx.lineWidth = p.size * 0.55;
+                        ctx.beginPath();
+                        ctx.moveTo(tx, ty);
+                        ctx.lineTo(x, y);
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = `rgba(${p.colorRGB}, 0.88)`;
+                    const particleSize = t > 0.95 ? p.size * 1.25 : p.size;
+                    ctx.fillRect(x - particleSize / 2, y - particleSize / 2, particleSize, particleSize);
+                }
+                ctx.globalCompositeOperation = 'source-over';
+
+                if (!allArrived && particleCount && arrivedCount / particleCount > 0.92) {
+                    allArrived = true;
+                    glitchStartTime = now;
+                }
+                if (allArrived && !glitchDone) {
+                    const gElapsed = now - glitchStartTime;
+                    if (gElapsed < GLITCH_DURATION) {
+                        const offset = 5 * (1 - gElapsed / GLITCH_DURATION);
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.font = `900 ${fontSize}px 'Courier New', monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillStyle = 'rgba(255, 40, 100, 0.55)';
+                        ctx.fillText(phrase, width / 2 - offset, phraseY);
+                        ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+                        ctx.fillText(phrase, width / 2 + offset, phraseY);
+                        ctx.restore();
+                    } else {
+                        glitchDone = true;
+                        waveStartTime = now;
+                    }
+                }
+                if (waveStartTime > 0) {
+                    const wElapsed = now - waveStartTime;
+                    if (wElapsed < WAVE_DURATION) {
+                        const waveT = wElapsed / WAVE_DURATION;
+                        const waveX = -180 + (width + 360) * waveT;
+                        const gradient = ctx.createLinearGradient(waveX - 140, 0, waveX + 140, 0);
+                        gradient.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                        gradient.addColorStop(0.35, 'rgba(56, 189, 248, 0.65)');
+                        gradient.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+                        gradient.addColorStop(0.65, 'rgba(56, 189, 248, 0.65)');
+                        gradient.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.fillStyle = gradient;
+                        ctx.fillRect(waveX - 140, phraseY - fontSize * 1.3, 280, fontSize * 2.6);
+                        ctx.restore();
+                    }
+                }
+                if (allArrived) {
+                    const pulse = 0.55 + 0.45 * Math.sin(now * 0.0028);
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    ctx.font = `900 ${fontSize}px 'Courier New', monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = `rgba(56, 189, 248, ${0.055 * pulse})`;
+                    ctx.shadowBlur = 32 * pulse;
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.fillText(phrase, width / 2, phraseY);
+                    ctx.restore();
+                }
+                codeAnimationFrame = requestAnimationFrame(draw);
+            }
+            codeAnimationFrame = requestAnimationFrame(draw);
         }
     </script>
 </body>
